@@ -1,15 +1,10 @@
-﻿using DVLD.Properties;
+﻿using DVLD.Classes;
+using DVLD.Properties;
 using DVLD_Business;
 using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Drawing;
 using System.IO;
-using DVLD.Classes;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace DVLD.People
@@ -356,5 +351,7 @@ namespace DVLD.People
                 errorProvider1.SetError(txtNationalNo, null);
             }
         }
+
+        
     }
 }

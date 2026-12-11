@@ -1,4 +1,5 @@
-﻿//using DVLD.Licenses.International_License;
+﻿using DVLD.Applications.International_License;
+using DVLD.Licenses;
 using DVLD.People;
 using DVLD_Business;
 using System;
@@ -133,15 +134,23 @@ namespace DVLD.Drivers
         }
         private void issueInternationalLicenseToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Not implemented yet.");
+     
+            int DriverID = (int)dgvDrivers.CurrentRow.Cells[0].Value;
+            int PersonID = (int)dgvDrivers.CurrentRow.Cells[1].Value;
 
+            frmNewInternationalLicenseApplication frm = new frmNewInternationalLicenseApplication();
+            frm.ShowDialog();
+
+            frmListDrivers_Load(null, null);
         }
+
+        
         private void showPersonLicenseHistoryToolStripMenuItem_Click(object sender, EventArgs e)
         {
             int PersonID = (int)dgvDrivers.CurrentRow.Cells[1].Value;
 
-            //frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(PersonID);
-            //frm.ShowDialog();
+            frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(PersonID);
+            frm.ShowDialog();
         }
 
        

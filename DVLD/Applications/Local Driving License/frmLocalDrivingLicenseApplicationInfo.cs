@@ -25,9 +25,5 @@ namespace DVLD.Licenses
             ctrlDrivingLicenseApplicationInfo1.LoadApplicationInfoByLocalDrivingAppID(_ApplicationID);
 
         }
-
-
-        
-
     }
 }

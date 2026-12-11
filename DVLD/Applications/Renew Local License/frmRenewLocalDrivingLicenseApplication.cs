@@ -1,7 +1,6 @@
 ﻿using DVLD.Classes;
 using DVLD.DriverLicense;
-//using DVLD.Licenses.International_License;
-//using DVLD.Licenses.International_Licenses;
+using DVLD.Licenses;
 using DVLD_Business;
 using System;
 using System.Windows.Forms;
@@ -113,9 +112,9 @@ namespace DVLD.Licenses
 
         private void llShowLicenseHistory_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            //frmShowPersonLicenseHistory frm =
-            //  new frmShowPersonLicenseHistory(ctrlDriverLicenseInfoWithFilter1.SelectedLicenseInfo.DriverInfo.PersonID);
-            //frm.ShowDialog();
+            frmShowPersonLicenseHistory frm =
+              new frmShowPersonLicenseHistory(ctrlDriverLicenseInfoWithFilter1.SelectedLicenseInfo.DriverInfo.PersonID);
+            frm.ShowDialog();
         }
 
         private void llShowLicenseInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)

@@ -1,5 +1,5 @@
-﻿namespace DVLD.Licenses.International_License
-{
+﻿namespace DVLD.Licenses 
+{ 
     partial class frmShowPersonLicenseHistory
     {
         /// <summary>

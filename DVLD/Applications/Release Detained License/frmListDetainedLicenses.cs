@@ -1,6 +1,6 @@
 ﻿using DVLD.Applications.Detain_License;
 using DVLD.DriverLicense;
-using DVLD.Licenses.International_License;
+using DVLD.Licenses;
 using DVLD.People;
 using DVLD_Business;
 using System;
@@ -75,13 +75,11 @@ namespace DVLD.Applications.Release_Detained_License
                 case "Detain ID":
                     FilterColumn = "DetainID";
                     break;
+
                 case "Is Released":
-                    {
                         FilterColumn = "IsReleased";
                         break;
-                    }
-                    ;
-
+                    
                 case "National No.":
                     FilterColumn = "NationalNo";
                     break;
@@ -140,8 +138,8 @@ namespace DVLD.Applications.Release_Detained_License
                 if (cbFilterBy.Text == "None")
                 {
                     txtFilterValue.Enabled = false;
-                    //_dtDetainedLicenses.DefaultView.RowFilter = "";
-                    //lblTotalRecords.Text = dgvDetainedLicenses.Rows.Count.ToString();
+                    _dtDetainedLicenses.DefaultView.RowFilter = "";
+                    lblTotalRecords.Text = dgvDetainedLicenses.Rows.Count.ToString();
 
                 }
                 else
@@ -205,7 +203,7 @@ namespace DVLD.Applications.Release_Detained_License
             frm.ShowDialog();
         }
 
-        
+
 
         private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -249,6 +247,12 @@ namespace DVLD.Applications.Release_Detained_License
 
         }
 
-     
+
     }
 }
+
+
+
+
+
+

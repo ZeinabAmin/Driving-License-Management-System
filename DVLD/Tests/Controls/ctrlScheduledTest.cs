@@ -5,7 +5,7 @@ using System.Windows.Forms;
 
 namespace DVLD.Tests
 {
-    public partial class ctrlSecheduledTest : UserControl
+    public partial class ctrlScheduledTest : UserControl
     {
 
         private clsTestType.enTestType _TestTypeID;
@@ -100,9 +100,9 @@ namespace DVLD.Tests
                 return;
             }
 
-            //lblLocalDrivingLicenseAppID.Text = _LocalDrivingLicenseApplication.LocalDrivingLicenseApplicationID.ToString();
-            //lblDrivingClass.Text = _LocalDrivingLicenseApplication.LicenseClassInfo.ClassName;
-            //lblFullName.Text = _LocalDrivingLicenseApplication.PersonFullName;
+            lblLocalDrivingLicenseAppID.Text = _LocalDrivingLicenseApplication.LocalDrivingLicenseApplicationID.ToString();
+            lblDrivingClass.Text = _LocalDrivingLicenseApplication.LicenseClassInfo.ClassName;
+            lblFullName.Text = _LocalDrivingLicenseApplication.PersonFullName;
 
 
             //this will show the trials for this test before 
@@ -117,7 +117,7 @@ namespace DVLD.Tests
 
 
         }
-        public ctrlSecheduledTest()
+        public ctrlScheduledTest()
         {
             InitializeComponent();
         }

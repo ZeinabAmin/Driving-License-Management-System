@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 
-namespace DVLD.Licenses.International_License
+namespace DVLD.Licenses
 {
     public partial class frmShowPersonLicenseHistory : Form
     {
@@ -28,7 +28,7 @@ namespace DVLD.Licenses.International_License
             }
             else
             {
-                ctrlPersonCardWithFilter1.Enabled = true;
+                ctrlPersonCardWithFilter1.FilterEnabled = true;
                 ctrlPersonCardWithFilter1.FilterFocus();
             }
 

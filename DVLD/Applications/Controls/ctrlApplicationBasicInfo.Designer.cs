@@ -1,4 +1,4 @@
-﻿namespace DVLD.Licenses.ApplicationControls
+﻿namespace DVLD.Controls.ApplicationControls
 {
     partial class ctrlApplicationBasicInfo
     {

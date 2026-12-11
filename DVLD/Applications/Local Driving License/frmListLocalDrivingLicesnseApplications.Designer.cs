@@ -1,6 +1,6 @@
 ﻿namespace DVLD.Tests
 {
-    partial class frmListLocalDrivingLicesnseApplications
+    partial class frmListLocalDrivingLicenseApplications
     {
         /// <summary>
         /// Required designer variable.
@@ -222,7 +222,7 @@
             this.ScheduleTestsMenue.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.ScheduleTestsMenue.Name = "ScheduleTestsMenue";
             this.ScheduleTestsMenue.Size = new System.Drawing.Size(261, 38);
-            this.ScheduleTestsMenue.Text = "Sechdule &Tests";
+            this.ScheduleTestsMenue.Text = "Schedule &Tests";
             // 
             // scheduleVisionTestToolStripMenuItem
             // 
@@ -366,7 +366,7 @@
             this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
-            // frmListLocalDrivingLicesnseApplications
+            // frmListLocalDrivingLicenseApplications
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -383,7 +383,7 @@
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.pbPersonImage);
-            this.Name = "frmListLocalDrivingLicesnseApplications";
+            this.Name = "frmListLocalDrivingLicenseApplications";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Local Driving License Applications";
             this.Load += new System.EventHandler(this.frmListLocalDrivingLicesnseApplications_Load);

@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.ctrlSecheduledTest1 = new DVLD.Tests.ctrlSecheduledTest();
+            this.ctrlSecheduledTest1 = new DVLD.Tests.ctrlScheduledTest();
             this.lblUserMessage = new System.Windows.Forms.Label();
             this.btnClose = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
@@ -201,7 +201,7 @@
         }
 
         #endregion
-        private ctrlSecheduledTest ctrlSecheduledTest1;
+        private ctrlScheduledTest ctrlSecheduledTest1;
         private System.Windows.Forms.Label lblUserMessage;
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Button btnSave;

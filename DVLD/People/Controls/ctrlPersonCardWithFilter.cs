@@ -88,12 +88,12 @@ namespace DVLD.Licenses
             switch (cbFilterBy.Text)
             {
                 case "Person ID":
-                    ctrlPersonCard1.LoadPersonInfo(int.Parse(txtFilterValue.Text));
+                    ctrlPersonCard1.LoadPersonInfo(int.Parse(txtFilterValue.Text.Trim()));
 
                     break;
 
                 case "National No.":
-                    ctrlPersonCard1.LoadPersonInfo(txtFilterValue.Text);
+                    ctrlPersonCard1.LoadPersonInfo(txtFilterValue.Text.Trim());
                     break;
 
                 default:
@@ -103,6 +103,7 @@ namespace DVLD.Licenses
             if (OnPersonSelected != null && FilterEnabled)
                 // Raise the event with a parameter
                 OnPersonSelected(ctrlPersonCard1.PersonID);
+
         }
         private void cbFilterBy_SelectedIndexChanged(object sender, EventArgs e)
         {

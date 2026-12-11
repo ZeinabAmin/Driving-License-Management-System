@@ -1,6 +1,6 @@
 ﻿using DVLD.Classes;
 using DVLD.DriverLicense;
-using DVLD.Licenses.International_License;
+using DVLD.Licenses;
 using System;
 using System.ComponentModel;
 using System.Windows.Forms;
@@ -26,21 +26,21 @@ namespace DVLD.Applications.Detain_License
             }
 
 
-            //_DetainID = ctrlDriverLicenseInfoWithFilter1.SelectedLicenseInfo.Detain(Convert.ToSingle(txtFineFees.Text), clsGlobal.CurrentUser.UserID);
-            //if (_DetainID == -1)
-            //{
-            //    MessageBox.Show("Faild to Detain License", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            _DetainID = ctrlDriverLicenseInfoWithFilter1.SelectedLicenseInfo.Detain(Convert.ToSingle(txtFineFees.Text), clsGlobal.CurrentUser.UserID);
+            if (_DetainID == -1)
+            {
+                MessageBox.Show("Faild to Detain License", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
-            //    return;
-            //}
+                return;
+            }
 
-            //lblDetainID.Text = _DetainID.ToString();
-            //MessageBox.Show("License Detained Successfully with ID=" + _DetainID.ToString(), "License Issued", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            lblDetainID.Text = _DetainID.ToString();
+            MessageBox.Show("License Detained Successfully with ID=" + _DetainID.ToString(), "License Issued", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-            //btnDetain.Enabled = false;
-            //ctrlDriverLicenseInfoWithFilter1.FilterEnabled = false;
-            //txtFineFees.Enabled = false;
-            //llShowLicenseInfo.Enabled = true;
+            btnDetain.Enabled = false;
+            ctrlDriverLicenseInfoWithFilter1.FilterEnabled = false;
+            txtFineFees.Enabled = false;
+            llShowLicenseInfo.Enabled = true;
 
         }
 
@@ -70,15 +70,15 @@ namespace DVLD.Applications.Detain_License
                 return;
             }
 
-            ////ToDo: make sure the license is not detained already.
-            //if (ctrlDriverLicenseInfoWithFilter1.SelectedLicenseInfo.IsDetained)
-            //{
-            //    MessageBox.Show("Selected License is already detained, choose another one.", "Not allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //    return;
-            //}
+            //ToDo: make sure the license is not detained already.
+            if (ctrlDriverLicenseInfoWithFilter1.SelectedLicenseInfo.IsDetained)
+            {
+                MessageBox.Show("Selected License is already detained, choose another one.", "Not allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
-            //txtFineFees.Focus();
-            //btnDetain.Enabled = true;
+            txtFineFees.Focus();
+            btnDetain.Enabled = true;
         }
 
         private void frmDetainLicenseApplication_Activated(object sender, EventArgs e)

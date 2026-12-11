@@ -48,10 +48,5 @@ namespace DVLD.Tests
             frmListTestTypes_Load(null, null);
         }
 
-       
-
-       
-
-       
     }
 }

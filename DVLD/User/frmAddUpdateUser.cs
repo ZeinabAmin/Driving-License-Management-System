@@ -232,10 +232,6 @@ namespace DVLD.User
 
         }
 
-
-
-
-
         private void frmAddUpdateUser_Activated(object sender, EventArgs e)
         {
             ctrlPersonCardWithFilter1.FilterFocus();

@@ -1,4 +1,4 @@
-﻿namespace DVLD.Licenses
+﻿namespace DVLD.Applications
 {
     partial class frmAddUpdateLocalDrivingLicenseApplication
     {

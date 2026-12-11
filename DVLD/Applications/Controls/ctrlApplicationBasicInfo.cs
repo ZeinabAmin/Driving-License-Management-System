@@ -4,7 +4,7 @@ using DVLD_Business;
 using System.Windows.Forms;
 using DVLD.Licenses;
 
-namespace DVLD.Licenses.ApplicationControls
+namespace DVLD.Controls.ApplicationControls
 
 {
     public partial class ctrlApplicationBasicInfo : UserControl
@@ -73,5 +73,7 @@ namespace DVLD.Licenses.ApplicationControls
             //Refresh
             LoadApplicationInfo(_ApplicationID);
         }
+
+      
     }
 }

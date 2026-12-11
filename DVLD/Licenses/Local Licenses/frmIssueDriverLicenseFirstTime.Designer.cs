@@ -1,4 +1,4 @@
-﻿namespace DVLD.DriverLicense.Local_Licenses
+﻿namespace DVLD.DriverLicense
 {
     partial class frmIssueDriverLicenseFirstTime
     {

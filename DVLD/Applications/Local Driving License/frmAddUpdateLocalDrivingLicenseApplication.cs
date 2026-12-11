@@ -4,7 +4,7 @@ using System;
 using System.Data;
 using System.Windows.Forms;
 
-namespace DVLD.Licenses
+namespace DVLD.Applications
 {
     public partial class frmAddUpdateLocalDrivingLicenseApplication : Form
     {
@@ -31,12 +31,12 @@ namespace DVLD.Licenses
         }
         private void _FillLicenseClassesInComoboBox()
         {
-            //DataTable dtLicenseClasses = clsLicenseClass.GetAllLicenseClasses();
+            DataTable dtLicenseClasses = clsLicenseClass.GetAllLicenseClasses();
 
-            //foreach (DataRow row in dtLicenseClasses.Rows)
-            //{
-            //    cbLicenseClass.Items.Add(row["ClassName"]);
-            //}
+            foreach (DataRow row in dtLicenseClasses.Rows)
+            {
+                cbLicenseClass.Items.Add(row["ClassName"]);
+            }
         }
 
         private void _ResetDefualtValues()
@@ -89,18 +89,9 @@ namespace DVLD.Licenses
             ctrlPersonCardWithFilter1.LoadPersonInfo(_LocalDrivingLicenseApplication.ApplicantPersonID);
             lblLocalDrivingLicenseApplicationID.Text = _LocalDrivingLicenseApplication.LocalDrivingLicenseApplicationID.ToString();
             lblApplicationDate.Text = clsFormat.DateToShort(_LocalDrivingLicenseApplication.ApplicationDate);
-          //  cbLicenseClass.SelectedIndex = cbLicenseClass.FindString(clsLicenseClass.Find(_LocalDrivingLicenseApplication.LicenseClassID).ClassName);
+            cbLicenseClass.SelectedIndex = cbLicenseClass.FindString(clsLicenseClass.Find(_LocalDrivingLicenseApplication.LicenseClassID).ClassName);
             lblFees.Text = _LocalDrivingLicenseApplication.PaidFees.ToString();
             lblCreatedByUser.Text = clsUser.FindByUserID(_LocalDrivingLicenseApplication.CreatedByUserID).UserName;
-
-        }
-
-        private void DataBackEvent(object sender, int PersonID)
-        {
-            // Handle the data received
-            _SelectedPersonID = PersonID;
-            ctrlPersonCardWithFilter1.LoadPersonInfo(PersonID);
-
 
         }
 
@@ -152,31 +143,31 @@ namespace DVLD.Licenses
             if (!this.ValidateChildren())
             {
                 //Here we dont continue becuase the form is not valid
-                MessageBox.Show("Some fileds are not valide!, put the mouse over the red icon(s) to see the erro", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Some fileds are not valide!, put the mouse over the red icon(s) to see the error", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
 
             }
 
-          //  int LicenseClassID = clsLicenseClass.Find(cbLicenseClass.Text).LicenseClassID;
+            int LicenseClassID = clsLicenseClass.Find(cbLicenseClass.Text).LicenseClassID;
 
 
-            //int ActiveApplicationID = clsApplication.GetActiveApplicationIDForLicenseClass(_SelectedPersonID, clsApplication.enApplicationType.NewDrivingLicense, LicenseClassID);
+            int ActiveApplicationID = clsApplication.GetActiveApplicationIDForLicenseClass(_SelectedPersonID, clsApplication.enApplicationType.NewDrivingLicense, LicenseClassID);
 
-            //if (ActiveApplicationID != -1)
-            //{
-            //    MessageBox.Show("Choose another License Class, the selected Person Already have an active application for the selected class with id=" + ActiveApplicationID, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //    cbLicenseClass.Focus();
-            //    return;
-            //}
+            if (ActiveApplicationID != -1)
+            {
+                MessageBox.Show("Choose another License Class, the selected Person Already have an active application for the selected class with id=" + ActiveApplicationID, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                cbLicenseClass.Focus();
+                return;
+            }
 
 
             //check if user already have issued license of the same driving  class.
-            //if (clsLicense.IsLicenseExistByPersonID(ctrlPersonCardWithFilter1.PersonID, LicenseClassID))
-            //{
+            if (clsLicense.IsLicenseExistByPersonID(ctrlPersonCardWithFilter1.PersonID, LicenseClassID))
+            {
 
-            //    MessageBox.Show("Person already have a license with the same applied driving class, Choose diffrent driving class", "Not allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //    return;
-            //}
+                MessageBox.Show("Person already have a license with the same applied driving class, Choose diffrent driving class", "Not allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
             _LocalDrivingLicenseApplication.ApplicantPersonID = ctrlPersonCardWithFilter1.PersonID; ;
             _LocalDrivingLicenseApplication.ApplicationDate = DateTime.Now;
@@ -185,7 +176,7 @@ namespace DVLD.Licenses
             _LocalDrivingLicenseApplication.LastStatusDate = DateTime.Now;
             _LocalDrivingLicenseApplication.PaidFees = Convert.ToSingle(lblFees.Text);
             _LocalDrivingLicenseApplication.CreatedByUserID = clsGlobal.CurrentUser.UserID;
-          //  _LocalDrivingLicenseApplication.LicenseClassID = LicenseClassID;
+            _LocalDrivingLicenseApplication.LicenseClassID = LicenseClassID;
 
 
             if (_LocalDrivingLicenseApplication.Save())
@@ -221,5 +212,9 @@ namespace DVLD.Licenses
         {
             this.Close();
         }
+
+       
+
+        
     }
 }

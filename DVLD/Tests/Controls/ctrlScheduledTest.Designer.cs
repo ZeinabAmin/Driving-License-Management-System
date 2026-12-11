@@ -1,6 +1,6 @@
 ﻿namespace DVLD.Tests
 {
-    partial class ctrlSecheduledTest
+    partial class ctrlScheduledTest
     {
         /// <summary> 
         /// Required designer variable.

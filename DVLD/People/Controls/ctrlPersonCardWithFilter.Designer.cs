@@ -129,6 +129,7 @@
             // ctrlPersonCardWithFilter
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            this.AutoValidate = System.Windows.Forms.AutoValidate.EnableAllowFocusChange;
             this.BackColor = System.Drawing.SystemColors.ControlLightLight;
             this.Controls.Add(this.gbFilters);
             this.Controls.Add(this.ctrlPersonCard1);

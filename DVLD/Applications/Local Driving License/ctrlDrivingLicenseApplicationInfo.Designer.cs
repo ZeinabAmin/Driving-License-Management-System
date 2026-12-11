@@ -40,7 +40,7 @@
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.label4 = new System.Windows.Forms.Label();
-            this.ctrlApplicationBasicInfo1 = new DVLD.Licenses.ApplicationControls.ctrlApplicationBasicInfo();
+            this.ctrlApplicationBasicInfo1 = new DVLD.Controls.ApplicationControls.ctrlApplicationBasicInfo();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).BeginInit();
@@ -188,6 +188,7 @@
             // 
             // ctrlApplicationBasicInfo1
             // 
+            this.ctrlApplicationBasicInfo1.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ctrlApplicationBasicInfo1.Location = new System.Drawing.Point(5, 151);
             this.ctrlApplicationBasicInfo1.Name = "ctrlApplicationBasicInfo1";
             this.ctrlApplicationBasicInfo1.Size = new System.Drawing.Size(900, 217);
@@ -214,7 +215,7 @@
 
         #endregion
 
-        private DVLD.Licenses.ApplicationControls.ctrlApplicationBasicInfo ctrlApplicationBasicInfo1;
+        private DVLD.Controls.ApplicationControls.ctrlApplicationBasicInfo ctrlApplicationBasicInfo1;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.PictureBox pictureBox7;

@@ -1,7 +1,7 @@
 ﻿using DVLD_Business;
 using System.Data;
 using System.Windows.Forms;
-//using DVLD.Licenses.International_Licenses;
+using DVLD.Licenses.International_Licenses;
 
 
 namespace DVLD.Licenses.Local_Licenses.Controls
@@ -20,11 +20,11 @@ namespace DVLD.Licenses.Local_Licenses.Controls
         private void _LoadLocalLicenseInfo()
         {
 
-            //_dtDriverLocalLicensesHistory = clsDriver.GetLicenses(_DriverID);
+            _dtDriverLocalLicensesHistory = clsDriver.GetLicenses(_DriverID);
 
 
-            //dgvLocalLicensesHistory.DataSource = _dtDriverLocalLicensesHistory;
-            //lblLocalLicensesRecords.Text = dgvLocalLicensesHistory.Rows.Count.ToString();
+            dgvLocalLicensesHistory.DataSource = _dtDriverLocalLicensesHistory;
+            lblLocalLicensesRecords.Text = dgvLocalLicensesHistory.Rows.Count.ToString();
 
             if (dgvLocalLicensesHistory.Rows.Count > 0)
             {
@@ -52,11 +52,11 @@ namespace DVLD.Licenses.Local_Licenses.Controls
         private void _LoadInternationalLicenseInfo()
         {
 
-            //_dtDriverInternationalLicensesHistory = clsDriver.GetInternationalLicenses(_DriverID);
+            _dtDriverInternationalLicensesHistory = clsDriver.GetInternationalLicenses(_DriverID);
 
 
-            //dgvInternationalLicensesHistory.DataSource = _dtDriverInternationalLicensesHistory;
-            //lblInternationalLicensesRecords.Text = dgvInternationalLicensesHistory.Rows.Count.ToString();
+            dgvInternationalLicensesHistory.DataSource = _dtDriverInternationalLicensesHistory;
+            lblInternationalLicensesRecords.Text = dgvInternationalLicensesHistory.Rows.Count.ToString();
 
             if (dgvInternationalLicensesHistory.Rows.Count > 0)
             {
@@ -118,17 +118,18 @@ namespace DVLD.Licenses.Local_Licenses.Controls
             frm.ShowDialog();
         }
 
+       
         public void Clear()
         {
-            _dtDriverLocalLicensesHistory.Clear();
-
+            _dtDriverLocalLicensesHistory?.Clear();
+            _dtDriverInternationalLicensesHistory?.Clear();
         }
 
         private void InternationalLicenseHistorytoolStripMenuItem_Click(object sender, System.EventArgs e)
         {
-            //int InternationalLicenseID = (int)dgvInternationalLicensesHistory.CurrentRow.Cells[0].Value;
-            //frmShowInternationalLicenseInfo frm = new frmShowInternationalLicenseInfo(InternationalLicenseID);
-            //frm.ShowDialog();
+            int InternationalLicenseID = (int)dgvInternationalLicensesHistory.CurrentRow.Cells[0].Value;
+            frmShowInternationalLicenseInfo frm = new frmShowInternationalLicenseInfo(InternationalLicenseID);
+            frm.ShowDialog();
         }
 
        

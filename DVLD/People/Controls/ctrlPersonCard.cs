@@ -1,16 +1,8 @@
-﻿using DVLD.Properties;
+﻿using DVLD.People;
+using DVLD.Properties;
 using DVLD_Business;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using DVLD.People;
 using System.IO;
+using System.Windows.Forms;
 
 namespace DVLD.Licenses
 {
@@ -118,5 +110,7 @@ namespace DVLD.Licenses
             //refresh
             LoadPersonInfo(_PersonID);
         }
+
+      
     }
 }

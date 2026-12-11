@@ -8,17 +8,19 @@ namespace DVLD.Tests
 {
     public partial class ctrlScheduleTest : UserControl
     {
-        public enum enMode { AddNew = 0, Update = 1 };
-        private enMode _Mode = enMode.AddNew;
-        public enum enCreationMode { FirstTimeSchedule = 0, RetakeTestSchedule = 1 };
-        private enCreationMode _CreationMode = enCreationMode.FirstTimeSchedule;
+
+            public enum enMode { AddNew = 0, Update = 1 };
+            private enMode _Mode = enMode.AddNew;
+            public enum enCreationMode { FirstTimeSchedule = 0, RetakeTestSchedule = 1 };
+            private enCreationMode _CreationMode = enCreationMode.FirstTimeSchedule;
 
 
-        private clsTestType.enTestType _TestTypeID = clsTestType.enTestType.VisionTest;
-        private clsLocalDrivingLicenseApplication _LocalDrivingLicenseApplication;
-        private int _LocalDrivingLicenseApplicationID = -1;
-        private clsTestAppointment _TestAppointment;
-        private int _TestAppointmentID = -1;
+            private clsTestType.enTestType _TestTypeID = clsTestType.enTestType.VisionTest;
+            private clsLocalDrivingLicenseApplication _LocalDrivingLicenseApplication;
+            private int _LocalDrivingLicenseApplicationID = -1;
+            private clsTestAppointment _TestAppointment;
+            private int _TestAppointmentID = -1;
+
 
         public clsTestType.enTestType TestTypeID
         {
@@ -102,7 +104,7 @@ namespace DVLD.Tests
             }
 
             lblLocalDrivingLicenseAppID.Text = _LocalDrivingLicenseApplication.LocalDrivingLicenseApplicationID.ToString();
-        //    lblDrivingClass.Text = _LocalDrivingLicenseApplication.LicenseClassInfo.ClassName;
+            lblDrivingClass.Text = _LocalDrivingLicenseApplication.LicenseClassInfo.ClassName;
             lblFullName.Text = _LocalDrivingLicenseApplication.PersonFullName;
 
             //this will show the trials for this test before  
@@ -313,7 +315,7 @@ namespace DVLD.Tests
             if (!_HandleRetakeApplication())
                 return;
 
-            _TestAppointment.TestTypeID = _TestTypeID;
+            _TestAppointment.TestTypeID = _TestTypeID; 
             _TestAppointment.LocalDrivingLicenseApplicationID = _LocalDrivingLicenseApplication.LocalDrivingLicenseApplicationID;
             _TestAppointment.AppointmentDate = dtpTestDate.Value;
             _TestAppointment.PaidFees = Convert.ToSingle(lblFees.Text);
@@ -329,5 +331,7 @@ namespace DVLD.Tests
                 MessageBox.Show("Error: Data Is not Saved Successfully.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
         }
+
+        
     }
 }
